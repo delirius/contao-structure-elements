@@ -61,9 +61,6 @@ a | type,role
 ### Beispiel Formular
 ![Alt text](docs/structure_start_formularbackend.png?raw=true "Structure element formular")
 
-### Beispiel Inserttag
-![Alt text](docs/inserttags.png?raw=true "Structure element inserttag")
-
 ### Beispiel Offcanvas
 ![Alt text](docs/offcanvas.png?raw=true "Structure element offcanvas")
 
