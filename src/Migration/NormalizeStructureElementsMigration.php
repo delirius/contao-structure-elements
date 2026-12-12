@@ -61,7 +61,7 @@ class NormalizeStructureElementsMigration extends AbstractMigration
             foreach ($this->findStartsToFix($table) as $start) {
                 $fixed = $this->normalize($start);
 
-                if ($fixed !== array_intersect_key($start, $fixed)) {
+                if ($this->hasChanges($start, $fixed)) {
                     $this->connection->update($table, $fixed, ['id' => $start['id']]);
                 }
 
@@ -108,12 +108,30 @@ class NormalizeStructureElementsMigration extends AbstractMigration
             $differ = (bool) $start['stop_differs'];
             unset($start['stop_differs']);
 
-            if ($differ || $this->normalize($start) !== array_intersect_key($start, $this->normalize($start))) {
+            if ($differ || $this->hasChanges($start, $this->normalize($start))) {
                 $result[] = $start;
             }
         }
 
         return $result;
+    }
+
+    /**
+     * Vergleicht feldweise: Ein Array-Vergleich mit !== würde auch die Reihenfolge
+     * der Spalten in der Datenbank berücksichtigen (Endlosschleife der Migration).
+     *
+     * @param array<string, mixed> $start
+     * @param array<string, mixed> $fixed
+     */
+    private function hasChanges(array $start, array $fixed): bool
+    {
+        foreach ($fixed as $field => $value) {
+            if ($start[$field] !== $value) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

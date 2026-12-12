@@ -140,15 +140,25 @@ class StructureMarkup
             }
 
             $kept = new HtmlAttributes();
+            $removed = false;
 
             foreach ($parsed as $name => $value) {
                 if ($this->isAllowedAttribute($name, $tag, $allowed)) {
                     $kept->set($name, $value);
+                } else {
+                    $removed = true;
                 }
             }
 
+            if (!$removed) {
+                $clean[] = $line;
+                continue;
+            }
+
+            // Gespeicherte Zeilen werden vor dem Parsen dekodiert: "&" kodieren, damit
+            // Entities in den Werten (z. B. &quot; bei JSON) dabei erhalten bleiben
             if ('' !== ($string = trim((string) $kept))) {
-                $clean[] = $string;
+                $clean[] = str_replace('&', '&amp;', $string);
             }
         }
 
