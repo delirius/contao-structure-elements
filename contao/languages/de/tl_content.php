@@ -16,4 +16,4 @@ $GLOBALS['TL_LANG']['tl_content']['structure_legend'] = 'Element';
 $GLOBALS['TL_LANG']['tl_content']['strc_title'] = ['Interner Titel', 'Wird nur im Backend angezeigt.'];
 $GLOBALS['TL_LANG']['tl_content']['strc_color'] = ['Farbe', 'Wenn das Feld "Farbe" leer ist, wird eine zufällige Farbe gewählt.'];
 $GLOBALS['TL_LANG']['tl_content']['strc_element'] = ['HTML-Tag', 'Erlaubt sind HTML-Tags gemäss den Contao-Einstellungen, z. B. div, span, button, a.'];
-$GLOBALS['TL_LANG']['tl_content']['strc_element_attribute'] = ['HTML-Attribute', 'Ein Attribut pro Zeile, z. B. data-bs-toggle="collapse", aria-expanded="false", title="Anzeigen", href="#".'];
+$GLOBALS['TL_LANG']['tl_content']['strc_element_attribute'] = ['HTML-Attribute', 'Ein oder mehrere Attribute pro Zeile, z. B. data-bs-toggle="collapse", aria-expanded="false", title="Anzeigen", href="#".'];

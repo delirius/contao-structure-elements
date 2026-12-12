@@ -11,7 +11,7 @@ declare(strict_types=1);
  */
 
 $GLOBALS['TL_LANG']['XPL']['structureAttributes'] = [
-    ['colspan', '<h3>HTML-Attribute</h3>Ein Attribut pro Zeile im Format <code>name="wert"</code>. Mehrere Attribute in einer Zeile sind ebenfalls möglich. CSS-ID und Klasse werden in den eigenen Feldern erfasst.'],
+    ['colspan', '<h3>HTML-Attribute</h3>Ein oder mehrere Attribute pro Zeile im Format <code>name="wert"</code>. CSS-ID und Klasse werden in den eigenen Feldern erfasst.'],
     ['Beispiele', 'data-bs-toggle="collapse"<br>aria-expanded="false"<br>title="Anzeigen"<br>href="#"<br>type="button"'],
     ['colspan', '<h3>Sicherheit</h3>Beim <strong>Speichern</strong> werden HTML-Tag und HTML-Attribute gemäss den Contao-Einstellungen für erlaubte HTML-Tags und erlaubte HTML-Attribute <strong>geprüft</strong>. Nicht erlaubte Tags und Attribute werden beim Speichern abgelehnt. Wenn nötig, unter System → Einstellungen → Sicherheitseinstellungen ergänzen.<br><br>Beispiel-Konfiguration:'],
     ['Erlaubte HTML-Tags:', '&lt;iframe&gt;'],

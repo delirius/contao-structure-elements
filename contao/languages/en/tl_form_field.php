@@ -16,4 +16,4 @@ $GLOBALS['TL_LANG']['tl_form_field']['structure_legend'] = 'Element';
 $GLOBALS['TL_LANG']['tl_form_field']['strc_title'] = ['Internal title', 'Only shown in the backend.'];
 $GLOBALS['TL_LANG']['tl_form_field']['strc_color'] = ['Color', 'If the field "Color" is empty, a random color will be chosen.'];
 $GLOBALS['TL_LANG']['tl_form_field']['strc_element'] = ['HTML tag', 'HTML tags are allowed according to the Contao settings, e.g. div, span, button, a.'];
-$GLOBALS['TL_LANG']['tl_form_field']['strc_element_attribute'] = ['HTML attributes', 'One attribute per line, e.g. data-bs-toggle="collapse", aria-expanded="false", title="Show", href="#".'];
+$GLOBALS['TL_LANG']['tl_form_field']['strc_element_attribute'] = ['HTML attributes', 'One or more attributes per line, e.g. data-bs-toggle="collapse", aria-expanded="false", title="Show", href="#".'];
