@@ -53,7 +53,7 @@
     "extra": {
         "contao-manager-plugin": "Delirius\\ContaoStructureElements\\ContaoManager\\Plugin",
         "branch-alias": {
-            "dev-2.x-dev": "2.x-dev"
+            "dev-main": "2.x-dev"
         }
     }
 }

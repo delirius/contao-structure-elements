@@ -9,7 +9,7 @@ Vor Änderungen an Kopieren, Löschen, Sichtbarkeit oder Buttons zuerst den Skil
 
 - `contao/core-bundle ^5.3 || ^6.0`, PHP `^8.1`.
 - Contao 4.13 nur in 1.x. Keine Versionsweichen für 4.13 in 2.x einbauen.
-- Entwicklung auf Branch `2.x-dev` (`branch-alias` `dev-2.x-dev` → `2.x-dev`). Stabile Releases als Tag `2.x.y`.
+- Entwicklung von 2.x auf Branch `main` (`branch-alias` `dev-main` → `2.x-dev`), Korrekturen an 1.x auf Branch `1.x`. Stabile Releases als Tag `2.x.y`.
 
 ## Datenmodell
 
