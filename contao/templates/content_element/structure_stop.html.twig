@@ -1,0 +1,14 @@
+{#
+    Struktur Stop-Element: gibt nur den schliessenden Tag aus.
+
+    Variablen
+    - tag_name   geprüfter HTML-Tag des zugehörigen Start-Elements
+    - structure  Daten für die Backend-Vorschau
+#}
+{% if as_editor_view %}
+    {% block editor_view %}
+        {% include '@Contao/backend/structure_element_preview.html.twig' with structure only %}
+    {% endblock %}
+{% else %}
+    {% block stop_tag %}</{{ tag_name }}>{% endblock %}
+{% endif %}

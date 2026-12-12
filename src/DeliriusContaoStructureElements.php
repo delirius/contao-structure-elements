@@ -7,29 +7,24 @@ declare(strict_types=1);
  *
  * (c) Daniel Herren 2023 <contao@delirius.ch>
  * @license GPL-3.0-or-later
- * For the full copyright and license information,
- * please view the LICENSE file that was distributed with this source code.
  * @link https://github.com/delirius/contao-structure-elements
  */
 
 namespace Delirius\ContaoStructureElements;
 
 use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\HttpKernel\Bundle\Bundle;
+use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
 
-class DeliriusContaoStructureElements extends Bundle
+class DeliriusContaoStructureElements extends AbstractBundle
 {
     public function getPath(): string
     {
         return \dirname(__DIR__);
     }
 
-    /**
-     * {@inheritdoc}
-     */
-    public function build(ContainerBuilder $container): void
+    public function loadExtension(array $config, ContainerConfigurator $container, ContainerBuilder $builder): void
     {
-        parent::build($container);
-
+        $container->import('../config/services.yaml');
     }
 }

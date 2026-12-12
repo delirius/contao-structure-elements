@@ -1,0 +1,13 @@
+{#
+    Formular: Struktur Start-Element (öffnender Tag).
+
+    Variablen
+    - structureTag         geprüfter HTML-Tag
+    - structureAttributes  HtmlAttributes aus "HTML-Attribute" (bereits gefiltert)
+    - this                 das Widget (this.prefix, this.class, ...)
+#}
+{% set attributes = attrs()
+    .addClass([this.prefix, this.class|default])
+    .mergeWith(structureAttributes)
+%}
+<{{ structureTag }}{{ attributes }}>

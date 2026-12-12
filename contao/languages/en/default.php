@@ -16,9 +16,6 @@ use Delirius\ContaoStructureElements\Controller\ContentElement\StructureStartCon
 use Delirius\ContaoStructureElements\Controller\ContentElement\StructureStopController;
 use Delirius\ContaoStructureElements\Widget\Frontend\FormStructureStart;
 use Delirius\ContaoStructureElements\Widget\Frontend\FormStructureStop;
-/**
- * Content element
- */
 $GLOBALS['TL_LANG']['CTE']['structure_elements'] = 'Structure elements';
 $GLOBALS['TL_LANG']['CTE'][StructureStartController::TYPE] = ['Structure start element', ''];
 $GLOBALS['TL_LANG']['CTE'][StructureStopController::TYPE] = ['Structure stop element', ''];
@@ -26,12 +23,8 @@ $GLOBALS['TL_LANG']['CTE'][StructureStopController::TYPE] = ['Structure stop ele
 $GLOBALS['TL_LANG']['FFL'][FormStructureStart::TYPE] = array('Structure start element', '');
 $GLOBALS['TL_LANG']['FFL'][FormStructureStop::TYPE] = array('Structure stop element', '');
 
-/**
- * Miscellaneous
- */
-//$GLOBALS['TL_LANG']['MSC'][''] = '';
+$GLOBALS['TL_LANG']['MSC']['strc_goto_start'] = 'Go to the start element';
+$GLOBALS['TL_LANG']['MSC']['strc_goto_stop'] = 'Go to the stop element';
 
-/**
- * Errors
- */
-//$GLOBALS['TL_LANG']['ERR'][''] = '';
+$GLOBALS['TL_LANG']['ERR']['strc_invalid_tag'] = '"%s" is not an allowed HTML tag. Allowed tags: System → Settings → Security settings.';
+$GLOBALS['TL_LANG']['ERR']['strc_invalid_attributes'] = 'Not allowed for &lt;%s&gt;: %s. Allowed attributes: System → Settings → Security settings.';

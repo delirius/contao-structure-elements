@@ -1,0 +1,26 @@
+{#
+    Struktur Start-Element: gibt nur den öffnenden Tag aus.
+
+    Variablen
+    - tag_name            geprüfter HTML-Tag (nur erlaubte Tags, sonst "div")
+    - element_html_id     CSS-ID aus dem Element
+    - element_css_classes CSS-Klassen aus dem Element
+    - custom_attributes   HtmlAttributes aus "HTML-Attribute" (bereits gefiltert)
+    - structure           Daten für die Backend-Vorschau (title, color, tag_name, attributes)
+    - data                alle Felder des Elements
+
+    Eigene Variante: templates/content_element/structure_start/mein_name.html.twig
+    anlegen und im Element unter "Template" auswählen.
+#}
+{% if as_editor_view %}
+    {% block editor_view %}
+        {% include '@Contao/backend/structure_element_preview.html.twig' with structure only %}
+    {% endblock %}
+{% else %}
+    {% set structure_attributes = attrs()
+        .setIfExists('id', element_html_id)
+        .addClass(element_css_classes)
+        .mergeWith(custom_attributes)
+    %}
+    {% block start_tag %}<{{ tag_name }}{{ structure_attributes }}>{% endblock %}
+{% endif %}

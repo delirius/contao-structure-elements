@@ -1,0 +1,18 @@
+{#
+    Backend-Vorschau für Struktur Start/Stop (Inhaltselemente und Formularfelder).
+    Variablen: id, partner_id, title, color, tag_name, attributes (Liste), is_stop
+
+    Der Pfeil springt zum zugehörigen Start- bzw. Stop-Element.
+#}
+{% set arrow = is_stop ? '↑' : '↓' %}
+<div class="structure-element-preview" id="strc-{{ id }}" style="scroll-margin-top:120px">
+    {% if partner_id|default %}
+        <a href="#strc-{{ partner_id }}" title="{{ (is_stop ? 'MSC.strc_goto_start' : 'MSC.strc_goto_stop')|trans({}, 'contao_default') }}" style="color:#{{ color|default('777777') }};text-decoration:none">{{ arrow }}</a>
+    {% else %}
+        <span style="color:#{{ color|default('777777') }}">{{ arrow }}</span>
+    {% endif %}
+    <strong>{{ title }}</strong>
+    <span style="color:#999">
+        {%- if is_stop %} /{{ tag_name }}{% else %} {{ tag_name }}{% for attribute in attributes %} {{ attribute }}{% endfor %}{% endif -%}
+    </span>
+</div>

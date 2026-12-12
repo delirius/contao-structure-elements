@@ -3,79 +3,54 @@
 declare(strict_types=1);
 
 /*
- * This file is part of Contao.
+ * This file is part of Structure elements.
  *
- * (c) Leo Feyer
- *
- * @license LGPL-3.0-or-later
+ * (c) Daniel Herren 2023 <contao@delirius.ch>
+ * @license GPL-3.0-or-later
+ * @link https://github.com/delirius/contao-structure-elements
  */
 
 namespace Delirius\ContaoStructureElements\Widget\Frontend;
+
 use Contao\Widget;
-use Contao\System;
-use Contao\BackendTemplate;
-use Delirius\ContaoStructureElements\BackendHelper\Helper;
+use Delirius\ContaoStructureElements\Rendering\StructureMarkup;
 
 /**
- * Class FormExplanation
- *
- * @property string $text
+ * Formularfeld: schliessender Tag. Template: form_structureStop.html.twig
  */
 class FormStructureStop extends Widget
 {
-	public const TYPE = 'form_structure_stop';
+    public const TYPE = 'form_structure_stop';
 
-	/**
-	 * Template
-	 *
-	 * @var string
-	 */
-	protected $strTemplate = 'form_structureStop';
+    protected $strTemplate = 'form_structureStop';
 
-	/**
-	 * The CSS class prefix
-	 *
-	 * @var string
-	 */
-	protected $strPrefix = 'widget widget-structure';
+    protected $strPrefix = 'widget widget-structure';
 
-	/**
-	 * Do not validate
-	 */
-	public function validate() {
-	}
+    /**
+     * Im Template verfügbar als "structureTag".
+     */
+    protected string $structureTag = 'div';
 
-	public function parse($arrAttributes = null)
-	{
-		$scopeMatcher = System::getContainer()->get('contao.routing.scope_matcher');
-		$request = System::getContainer()->get('request_stack')->getCurrentRequest();
+    public function validate(): void
+    {
+    }
 
-		if ($request && $scopeMatcher->isBackendRequest($request)) {
+    public function parse($arrAttributes = null): string
+    {
+        if ($preview = BackendPreview::render($this, true)) {
+            return $preview;
+        }
 
-			$strHtml = Helper::generateBackendDesign('stop', $this->strc_color, $this->strc_title, $this->strc_element);
+        $this->structureTag = StructureMarkup::tag($this->strc_element);
 
-			$objTemplate = new BackendTemplate('strc_be_wildcard');
-			//$objTemplate->title = $this->strc_title ;
-			//$objTemplate->wildcard = '### ' . $this->strc_title . $this->class . ' ###';
-			$objTemplate->description = $strHtml;
+        return parent::parse($arrAttributes);
+    }
 
-			return $objTemplate->parse();
-		}
-
-		return parent::parse($arrAttributes);
-	}
-
-	/**
-	 * Generate the widget and return it as string
-	 *
-	 * @return string The widget markup
-	 */
-	public function generate() {
-		return sprintf(
-			'</%s>',
-			$this->strc_element
-		);
-	}
+    /**
+     * In Contao 5 abstrakt; die Ausgabe erfolgt über parse() und das Template.
+     */
+    public function generate(): string
+    {
+        return '</'.StructureMarkup::tag($this->strc_element).'>';
+    }
 }
-
-class_alias(FormStructureStop::class, 'FormStructureStop');

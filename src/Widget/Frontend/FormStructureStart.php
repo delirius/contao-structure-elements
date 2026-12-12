@@ -3,120 +3,62 @@
 declare(strict_types=1);
 
 /*
- * This file is part of Contao.
+ * This file is part of Structure elements.
  *
- * (c) Leo Feyer
- *
- * @license LGPL-3.0-or-later
+ * (c) Daniel Herren 2023 <contao@delirius.ch>
+ * @license GPL-3.0-or-later
+ * @link https://github.com/delirius/contao-structure-elements
  */
 
 namespace Delirius\ContaoStructureElements\Widget\Frontend;
+
+use Contao\CoreBundle\String\HtmlAttributes;
 use Contao\Widget;
-use Contao\System;
-use Contao\StringUtil;
-use Contao\Config;
-use Contao\Input;
-use Contao\BackendTemplate;
-use Delirius\ContaoStructureElements\BackendHelper\Helper;
+use Delirius\ContaoStructureElements\Rendering\StructureMarkup;
 
 /**
- * Class FormExplanation
- *
- * @property string $text
+ * Formularfeld: öffnender Tag. Template: form_structureStart.html.twig
  */
 class FormStructureStart extends Widget
 {
-	public const TYPE = 'form_structure_start';
+    public const TYPE = 'form_structure_start';
 
-	/**
-	 *
-	 * @var string
-	 */
-	protected $strTemplate = 'form_structureStart';
+    protected $strTemplate = 'form_structureStart';
 
-	/**
-	 * The CSS class prefix
-	 *
-	 * @var string
-	 */
-	protected $strPrefix = 'widget widget-structure';
-	protected $attr = '';
+    protected $strPrefix = 'widget widget-structure';
 
-	/**
-	 * Do not validate
-	 */
-	public function validate() {
-	}
+    /**
+     * Im Template verfügbar als "structureTag" und "structureAttributes".
+     */
+    protected string $structureTag = 'div';
 
-	public function parse($arrAttributes = null)
-	{
-		$scopeMatcher = System::getContainer()->get('contao.routing.scope_matcher');
-		$request = System::getContainer()->get('request_stack')->getCurrentRequest();
+    protected HtmlAttributes|null $structureAttributes = null;
 
-		if ($request && $scopeMatcher->isBackendRequest($request)) {
-			$arrAttr = array();
+    public function validate(): void
+    {
+    }
 
-			if ($this->class) {
-				$arrAttr[] = 'class="' . $this->class . '"';
-			}
-			if ($this->strc_element_attribute) {
-				$arrAdd = StringUtil::deserialize($this->strc_element_attribute);
+    public function parse($arrAttributes = null): string
+    {
+        if ($preview = BackendPreview::render($this, false)) {
+            return $preview;
+        }
 
-				if (is_array($arrAdd) && count($arrAdd) > 0) {
-					foreach ($arrAdd as $value) {
-						if (!$value || is_array($value)) {continue;}
-						$arrAttr[] = htmlspecialchars_decode(trim($value . ''));
-					}
-				}
-			}
+        $this->structureTag = StructureMarkup::tag($this->strc_element);
+        $this->structureAttributes = StructureMarkup::attributes($this->strc_element_attribute);
 
-			$strHtml = Helper::generateBackendDesign('start', $this->strc_color, $this->strc_title, $this->strc_element, $this->strc_content, $arrAttr);
+        return parent::parse($arrAttributes);
+    }
 
-			$objTemplate = new BackendTemplate('strc_be_wildcard');
-			//$objTemplate->title = $this->strc_title ;
-			//$objTemplate->wildcard = '### ' . $this->strc_title . $this->class . ' ###';
-			$objTemplate->description = $strHtml;
+    /**
+     * In Contao 5 abstrakt; die Ausgabe erfolgt über parse() und das Template.
+     */
+    public function generate(): string
+    {
+        $attributes = (new HtmlAttributes())
+            ->addClass([$this->strPrefix, (string) $this->class])
+            ->mergeWith(StructureMarkup::attributes($this->strc_element_attribute));
 
-			return $objTemplate->parse();
-		}
-
-		return parent::parse($arrAttributes);
-	}
-
-	/**
-	 * Generate the widget and return it as string
-	 *
-	 * @return string The widget markup
-	 */
-	public function generate() {
-
-		$arrAttr = array();
-
-		if ($this->strc_element_attribute) {
-			$arrAdd = StringUtil::deserialize($this->strc_element_attribute);
-
-			if (is_array($arrAdd) && count($arrAdd) > 0) {
-				foreach ($arrAdd as $value) {
-					if (!$value || is_array($value)) {continue;}
-					$arrAttr[] = trim($value);
-				}
-			}
-		}
-		if (is_array($arrAttr) && count($arrAttr) > 0) {
-			$strAttr = html_entity_decode(implode(' ', $arrAttr));
-			$this->attr = ' ' . StringUtil::encodeEmail((string) $strAttr);
-		}
-
-		$element = sprintf(
-			'<%s class="%s"%s>%s',
-			$this->strc_element,
-			$this->prefix . ($this->class ? ' ' . $this->class : ''),
-			$this->attr,
-			StringUtil::encodeEmail((string) $this->strc_content),
-		);
-
-		return Input::stripTags($element, Config::get('allowedTags'), Config::get('allowedAttributes'));
-	}
+        return '<'.StructureMarkup::tag($this->strc_element).$attributes.'>';
+    }
 }
-
-class_alias(FormStructureStart::class, 'FormStructureStart');

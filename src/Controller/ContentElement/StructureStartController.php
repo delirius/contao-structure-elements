@@ -1,14 +1,12 @@
 <?php
 
-declare (strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of Structure elements.
  *
  * (c) Daniel Herren 2023 <contao@delirius.ch>
  * @license GPL-3.0-or-later
- * For the full copyright and license information,
- * please view the LICENSE file that was distributed with this source code.
  * @link https://github.com/delirius/contao-structure-elements
  */
 
@@ -18,65 +16,33 @@ use Contao\ContentModel;
 use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
 use Contao\CoreBundle\Twig\FragmentTemplate;
-use Contao\System;
-use Contao\Config;
-use Contao\Input;
-use Contao\StringUtil;
+use Delirius\ContaoStructureElements\Rendering\StructureMarkup;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Delirius\ContaoStructureElements\BackendHelper\Helper;
 
-#[AsContentElement(category: 'structure_elements', template: 'ce_structure_start')]
+/**
+ * Template: content_element/structure_start.html.twig
+ */
+#[AsContentElement(type: self::TYPE, category: 'structure_elements')]
 class StructureStartController extends AbstractContentElementController
 {
-	public const TYPE = 'structure_start';
+    public const TYPE = 'structure_start';
 
-	protected function getResponse(FragmentTemplate $template, ContentModel $model, Request $request): Response
-	{
+    public function __construct(private readonly StructureMarkup $markup)
+    {
+    }
 
-		$arrAttr = array();
+    protected function getResponse(FragmentTemplate $template, ContentModel $model, Request $request): Response
+    {
+        if ($this->isBackendScope($request)) {
+            $template->set('structure', $this->markup->preview('tl_content', $model->row(), false));
 
-		if ($model->cssID) {
-			$arrCss = StringUtil::deserialize($model->cssID);
-			if ($arrCss[0] != '') {
-				// id
-				$arrAttr[] = 'id="' . $arrCss[0] . '"';
-			}
-			if ($arrCss[1] != '') {
-				// id
-				$arrAttr[] = 'class="' . $arrCss[1] . '"';
-			}
-		}
-		if ($model->strc_element_attribute) {
-			$arrAdd = StringUtil::deserialize($model->strc_element_attribute);
+            return $template->getResponse();
+        }
 
-			if (is_array($arrAdd) && count($arrAdd) > 0) {
-				foreach ($arrAdd as $value) {
-					if (!$value || is_array($value)) {continue;}
-					$arrAttr[] = trim($value);
-				}
-			}
-		}
+        $template->set('tag_name', StructureMarkup::tag($model->strc_element));
+        $template->set('custom_attributes', StructureMarkup::attributes($model->strc_element_attribute));
 
-		$strHtml = '<';
-		$strHtml .= html_entity_decode($model->strc_element);
-
-		if (is_array($arrAttr) && count($arrAttr) > 0) {
-			$strAttr = html_entity_decode(implode(' ', $arrAttr));
-			$strHtml .= ' ' . StringUtil::encodeEmail((string) $strAttr);
-		}
-		$strHtml .= '>';
-
-		if ($model->strc_content) {
-			$strHtml .= StringUtil::encodeEmail((string) $model->strc_content);
-		}
-
-		if (System::getContainer()->get('contao.routing.scope_matcher')->isBackendRequest($request)) {
-			$strHtml = Helper::generateBackendDesign('start', $model->strc_color, $model->strc_title, $model->strc_element, $model->strc_content, $arrAttr);
-		}
-
-		$template->set('html', Input::stripTags($strHtml, Config::get('allowedTags'), Config::get('allowedAttributes')));
-
-		return $template->getResponse();
-	}
+        return $template->getResponse();
+    }
 }
