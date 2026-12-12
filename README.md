@@ -5,7 +5,7 @@ HTML Struktur Element erstellt jeweils ein Start- und ein Stop-Element anwendbar
 Beim Speichern des Start-Elements wird automatisch das **Stop-Element erstellt**. Start und Stop bleiben **synchronisiert**:
 
 - Kopieren und Verschieben funktionieren wie gewohnt, auch beim Kopieren ganzer Seiten, Artikel oder Formulare.
-- Löschen entfernt immer beide Elemente, *Wiederherstellen* holt beide zurück.
+- Löschen entfernt immer beide Elemente, Wiederherstellen holt beide zurück.
 - Die Sichtbarkeit (Auge, anzeigen ab/bis, geschützt) gilt immer für beide. Das Auge kann bei Start oder Stop geklickt werden.
 
 Die Erweiterung eignet sich zum abbilden von Strukturen einer Webseite wie Grid, Button, Card, Dropdown oder ähnliches. 
@@ -20,11 +20,6 @@ Die Erweiterung eignet sich zum abbilden von Strukturen einer Webseite wie Grid,
 | Klasse | Standardfeld `class` |
 | HTML-Attribute | Ergänzende Attribute wie `data-*`, `aria-*`, `title`, `href`, `style`. Pro Zeile ein oder mehrere Attribute. |
 
-Texte innerhalb der Struktur (z. B. eine Button-Beschriftung) werden als eigenes **HTML-Element** zwischen Start und Stop erfasst.
-
-**Contao Inserttags** werden bei der Frontend-Ausgabe umgewandelt, wie `© {{date::Y}}`.<br>
-**E-Mails** in Attributen werden automatisch kodiert.
-
 ## Contao
 Contao: ^5.3 oder ^6.0<br>
 PHP: ^8.1<br>
@@ -35,7 +30,7 @@ Für Contao 4.13 bitte Version 1.x verwenden.
 Das Feld **Inhalt** gibt es nicht mehr. `contao:migrate` (oder das Install-Tool) verschiebt vorhandenen Inhalt automatisch in ein **HTML-Element** direkt nach dem Start-Element. Eine zweite Migration prüft bestehende Elemente einmalig: nicht erlaubte Tags werden zu `div`, nicht erlaubte Attribute entfernt, Stop-Elemente übernehmen die Werte ihres Starts.
 
 ## Sicherheit
-HTML-Tag und HTML-Attribute werden beim **Speichern geprüft**, gemäss den Contao-Einstellungen für erlaubte HTML-Tags und erlaubte HTML-Attribute. Nicht erlaubte Tags oder Attribute (z. B. `onclick`) werden mit einer Fehlermeldung am Feld abgelehnt. Das Frontend gibt die gespeicherten Werte nur noch aus (Werte werden escaped). Werden die Einstellungen später eingeschränkt, gilt das für bestehende Elemente erst beim nächsten Speichern. Wenn nötig, müssen spezielle HTML-Tags und HTML-Attribute in den Einstellungen -> Sicherheitseinstellungen hinzugefügt werden.
+HTML-Tag und HTML-Attribute werden beim **Speichern geprüft**, gemäss den Contao-Einstellungen für erlaubte HTML-Tags und erlaubte HTML-Attribute. Nicht erlaubte Tags oder Attribute (z. B. `onclick`) werden mit einer Fehlermeldung am Feld abgelehnt.
 
 Beispiel Konfiguration
 
