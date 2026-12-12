@@ -1,0 +1,5 @@
+# Nur für die Entwicklung, nicht im Composer-Paket ausliefern
+/.agents        export-ignore
+/AGENTS.md      export-ignore
+/CLAUDE.md      export-ignore
+/.gitattributes export-ignore
