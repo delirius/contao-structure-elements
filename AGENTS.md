@@ -25,6 +25,7 @@ Vor Änderungen an Kopieren, Löschen, Sichtbarkeit oder Buttons zuerst den Skil
 | `src/Pairing/PairingManager.php` | Stop erstellen, synchronisieren, löschen (inkl. Undo), Kopien am Request-Ende neu verknüpfen |
 | `src/EventListener/DataContainer/StructureElementListener.php` | DCA-Callbacks: Speichern (inkl. Prüfung von Tag/Attributen), Kopieren, Verschieben, Löschen |
 | `src/EventListener/DataContainer/StructureOperationsListener.php` | Buttons: Contaos Callbacks einpacken, Stop-Buttons ausblenden, Auge als Link mit Neuladen |
+| `src/EventListener/DataContainer/StructureLabelListener.php` | Ab Contao 5.7: Vorschau einzeilig in der Titelzeile (packt Contaos Label-Callback ein) |
 | `src/EventListener/FinalizeCopiesListener.php` | `kernel.response`: Kopien des Requests verknüpfen |
 | `src/Rendering/StructureMarkup.php` | Tag/Attribute prüfen (Speichern) und ausgeben (Frontend), Daten für die Backend-Vorschau |
 | `src/Controller/ContentElement/*` | Inhaltselemente; Frontend gibt nur aus |
