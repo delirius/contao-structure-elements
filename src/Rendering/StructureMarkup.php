@@ -177,6 +177,15 @@ class StructureMarkup
         $attributes = [];
 
         if (!$isStop) {
+            // Inhaltselemente: cssID = [ID, Klasse]; Formularfelder: class
+            [$id, $class] = StringUtil::deserialize($row['cssID'] ?? null, true) + ['', $row['class'] ?? ''];
+
+            foreach (['id' => $id, 'class' => $class] as $name => $value) {
+                if ('' !== ($value = trim((string) $value))) {
+                    $attributes[] = \sprintf('%s="%s"', $name, StringUtil::decodeEntities($value));
+                }
+            }
+
             foreach (StringUtil::deserialize($row['strc_element_attribute'] ?? null, true) as $line) {
                 if (\is_string($line) && '' !== trim($line)) {
                     $attributes[] = StringUtil::decodeEntities(trim($line));

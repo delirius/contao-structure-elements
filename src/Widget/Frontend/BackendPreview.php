@@ -40,6 +40,7 @@ final class BackendPreview
             'strc_title' => $widget->strc_title,
             'strc_color' => $widget->strc_color,
             'strc_element' => $widget->strc_element,
+            'class' => $widget->class,
             'strc_element_attribute' => $widget->strc_element_attribute,
         ];
 
